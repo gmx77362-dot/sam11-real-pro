@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sam11 Real Pro — Forex Intelligence</title>
+<style>
+:root{--bg:#090512;--panel:#17102b;--panel2:#21143d;--purple:#8b3dff;--violet:#b66bff;--muted:#a99cbd;--line:#38245c;--green:#27d9a0;--red:#ff557c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#30105c 0,#10091d 38%,var(--bg) 75%);color:#fff;font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{max-width:480px;margin:auto;min-height:100vh;padding:18px 16px 100px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;margin:3px 0 20px}.brand{display:flex;gap:10px;align-items:center}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#a85aff,#4a16a2);display:grid;place-items:center;box-shadow:0 0 25px #8b3dff66;font-weight:900}.brand b{display:block;font-size:15px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.5px}.avatar{background:#2a1c47;border:1px solid #62409a;border-radius:50%;width:37px;height:37px;display:grid;place-items:center}
+h1{font-size:24px;margin:8px 0 5px}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted)}.tiny{font-size:11px}.eyebrow{color:#c5a5ff;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.card{background:linear-gradient(145deg,rgba(42,25,72,.96),rgba(19,13,36,.98));border:1px solid #402765;border-radius:20px;padding:16px;box-shadow:0 12px 32px #0005;margin:13px 0}.hero{padding:20px;background:radial-gradient(circle at 80% 20%,#54229a88,transparent 42%),linear-gradient(145deg,#2b1550,#120b24)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{border:1px solid #62428e;background:#281743;color:#d8c3ff;border-radius:30px;padding:7px 11px;font-size:11px}.status{color:var(--green);font-size:11px}.btn{width:100%;padding:14px 16px;border-radius:13px;background:linear-gradient(100deg,#6c24e8,#a14cff);font-weight:750;box-shadow:0 7px 22px #7628df55}.btn.secondary{background:#281a42;border:1px solid #57377f;box-shadow:none}.tabs{display:flex;background:#100a20;padding:4px;border-radius:13px;gap:5px;margin:12px 0}.tabs button{flex:1;padding:10px 6px;background:transparent;border-radius:10px;color:#b8a9d0;font-size:12px}.tabs button.active{background:linear-gradient(100deg,#6b2ad5,#9b4aff);color:white}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#120c23;border:1px solid #382458;padding:12px;border-radius:14px}.stat strong{font-size:18px;display:block;margin-top:5px}.pairlist{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pair{background:#130d25;border:1px solid #382454;padding:12px;border-radius:14px;text-align:left}.pair.selected{border-color:#a65aff;box-shadow:0 0 0 1px #a65aff55}.flag{font-size:19px;margin-right:6px}.pair b{font-size:12px}.pair small{display:block;color:var(--muted);margin:5px 0 0 29px;font-size:10px}
+.signal{border:1px solid #5b3a85;background:linear-gradient(130deg,#291744,#130d24);padding:17px;border-radius:18px;text-align:center}.signal .direction{font-size:32px;font-weight:900;letter-spacing:2px;margin:9px}.up{color:var(--green)}.down{color:var(--red)}
+.chart{height:190px;width:100%;background:linear-gradient(180deg,#140d25,#0e091b);border:1px solid #382454;border-radius:15px;overflow:hidden}.chart svg{width:100%;height:100%}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#100a20ee;backdrop-filter:blur(18px);border-top:1px solid #3a245c;z-index:5}.nav button{background:none;color:#9d8bb8;font-size:10px;padding:7px 2px}.nav button span{display:block;font-size:18px;margin-bottom:4px}.nav button.active{color:#c995ff}
+.page{display:none}.page.active{display:block}.input{width:100%;padding:13px;background:#100a20;border:1px solid #483066;border-radius:12px;color:#fff;outline:none}.notice{font-size:11px;color:#c7b5df;line-height:1.6;background:#1a1230;border:1px solid #3b2858;border-radius:12px;padding:11px}
+@media(min-width:700px){body{padding:24px}.app{border:1px solid #302047;border-radius:25px;min-height:850px;box-shadow:0 20px 80px #0008}.nav{bottom:24px;border-radius:0 0 25px 25px}}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><div class="brand"><div class="logo">S</div><div><b>Sam11 Real Pro</b><small>FOREX INTELLIGENCE</small></div></div><div class="avatar">👤</div></header>
+
+<section id="dashboard" class="page active">
+<div class="hero card"><div class="row"><div><div class="eyebrow">Welcome back</div><h1>Trade smarter.</h1><div class="muted tiny">Real Forex Market Analyzer</div></div><span class="pill">REAL MARKET</span></div>
+<div class="statgrid" style="margin-top:18px"><div class="stat"><span class="muted tiny">Market status</span><strong class="status">● Data connection pending</strong></div><div class="stat"><span class="muted tiny">Selected pair</span><strong id="dashPair">EUR/USD</strong></div></div></div>
+<div class="row"><h2>Market overview</h2><span class="muted tiny">Forex · Spot</span></div>
+<div class="statgrid"><div class="stat"><span class="muted tiny">Watchlist</span><strong>12 pairs</strong></div><div class="stat"><span class="muted tiny">Signals today</span><strong id="sigCount">0</strong></div></div>
+<div class="card"><div class="row"><h2>Quick analyzer</h2><span class="pill">REAL ONLY</span></div><p class="muted tiny">Choose a major Forex pair to open its analysis workspace.</p><button class="btn" onclick="go('analyzer')">Open Real Market Analyzer →</button></div>
+<div class="card"><div class="row"><h2>Market chart</h2><span class="muted tiny">Preview only</span></div><div class="chart"><svg viewBox="0 0 400 190" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#9b4cff" stop-opacity=".35"/><stop offset="1" stop-color="#9b4cff" stop-opacity="0"/></linearGradient></defs><path d="M0 130 L35 116 62 128 90 93 120 108 150 78 181 91 210 58 240 74 270 45 300 62 330 38 365 49 400 20 L400 190 L0 190Z" fill="url(#fill)"/><path d="M0 130 L35 116 62 128 90 93 120 108 150 78 181 91 210 58 240 74 270 45 300 62 330 38 365 49 400 20" fill="none" stroke="#b779ff" stroke-width="2.5"/></svg></div><p class="muted tiny">Illustrative chart graphic. Connect a licensed live market-data API to display actual prices.</p></div>
+</section>
+
+<section id="analyzer" class="page">
+<div class="eyebrow">Market workspace</div><h1>Real Market Analyzer</h1><p class="muted tiny">Select a real Forex pair. OTC instruments are excluded.</p>
+<div class="tabs"><button class="active">Real Market</button><button disabled style="opacity:.25">OTC unavailable</button></div>
+<input id="search" class="input" placeholder="Search currency pair..." oninput="filterPairs()">
+<div class="row" style="margin:17px 0 10px"><h2>Major Forex Pairs</h2><span class="status">● REAL</span></div><div id="pairs" class="pairlist"></div>
+<div class="card"><div class="row"><h2 id="selectedPair">EUR/USD</h2><span class="pill">Selected</span></div><div class="chart"><svg viewBox="0 0 400 190" preserveAspectRatio="none"><path d="M0 120 L25 110 50 125 75 92 100 105 125 82 150 95 175 65 200 75 225 55 250 70 275 43 300 55 325 35 350 48 375 24 400 30" fill="none" stroke="#a65aff" stroke-width="3"/></svg></div><p class="muted tiny">Chart preview only — live OHLC feed is not connected yet.</p><button class="btn" onclick="go('signals')">Analyze selected pair →</button></div>
+</section>
+
+<section id="signals" class="page">
+<div class="eyebrow">Technical workspace</div><h1>Signal Generator</h1><p class="muted tiny">Signals are generated only after a real market data feed is connected.</p>
+<div class="card"><div class="row"><h2 id="signalPair">EUR/USD</h2><span class="pill">REAL FOREX</span></div><label class="muted tiny">Timeframe</label><div class="tabs" id="timeframes"><button class="active" onclick="timeframe(this)">1m</button><button onclick="timeframe(this)">5m</button><button onclick="timeframe(this)">15m</button><button onclick="timeframe(this)">1h</button></div>
+<div class="signal"><div class="eyebrow">Signal status</div><div class="direction">WAIT</div><div class="muted tiny">No live data source connected</div></div>
+<div class="statgrid" style="margin:12px 0"><div class="stat"><span class="muted tiny">Trend</span><strong>—</strong></div><div class="stat"><span class="muted tiny">RSI</span><strong>—</strong></div><div class="stat"><span class="muted tiny">Entry</span><strong>—</strong></div><div class="stat"><span class="muted tiny">Confidence</span><strong>—</strong></div></div>
+<button class="btn" onclick="alert('Connect a licensed real-time Forex API and server-side analysis engine to enable signals.')">Generate analysis</button></div>
+<div class="notice">সতর্কতা: এটি এখন একটি UI prototype। লাইভ ডেটা ও যাচাইকৃত কৌশল ছাড়া CALL/PUT সিগন্যাল দেখানো হবে না। ট্রেডিংয়ে ক্ষতির ঝুঁকি রয়েছে।</div>
+</section>
+
+<section id="history" class="page"><div class="eyebrow">Your activity</div><h1>Signal History</h1><div class="card"><div class="muted tiny">No signals yet</div><p class="muted">লাইভ ডেটা ও সিগন্যাল ইঞ্জিন যুক্ত হলে এখানে প্রতিটি সিগন্যাল, সময়, ফলাফল ও হিসাব দেখা যাবে।</p></div></section>
+<section id="profile" class="page"><div class="eyebrow">Account</div><h1>Profile & Settings</h1><div class="card"><div class="row"><b>Guest User</b><span class="pill">PREVIEW</span></div><p class="muted tiny">Authentication is not enabled in this frontend prototype.</p><button class="btn secondary" onclick="alert('Login and registration will be added with the backend.')">Login / Register</button></div><div class="card"><h2>Platform settings</h2><div class="row"><span class="muted">Market type</span><b>Forex Real only</b></div><hr style="border-color:#382454"><div class="row"><span class="muted">OTC</span><b style="color:var(--red)">Disabled</b></div></div></section>
+
+<nav class="nav"><button class="active" onclick="go('dashboard',this)"><span>⌂</span>Home</button><button onclick="go('analyzer',this)"><span>⌁</span>Analyzer</button><button onclick="go('signals',this)"><span>✦</span>Signals</button><button onclick="go('history',this)"><span>◷</span>History</button><button onclick="go('profile',this)"><span>☻</span>Profile</button></nav>
+</main>
+<script>
+const data=[['🇪🇺','EUR/USD','Euro / US Dollar'],['🇬🇧','GBP/USD','British Pound / US Dollar'],['🇺🇸','USD/JPY','US Dollar / Japanese Yen'],['🇺🇸','USD/CHF','US Dollar / Swiss Franc'],['🇦🇺','AUD/USD','Australian Dollar / US Dollar'],['🇺🇸','USD/CAD','US Dollar / Canadian Dollar'],['🇳🇿','NZD/USD','New Zealand Dollar / US Dollar'],['🇪🇺','EUR/GBP','Euro / British Pound'],['🇪🇺','EUR/JPY','Euro / Japanese Yen'],['🇬🇧','GBP/JPY','British Pound / Japanese Yen'],['🇦🇺','AUD/JPY','Australian Dollar / Japanese Yen'],['🇪🇺','EUR/CHF','Euro / Swiss Franc']];
+let selected='EUR/USD';
+function renderPairs(q=''){document.getElementById('pairs').innerHTML=data.filter(x=>(x[1]+' '+x[2]).toLowerCase().includes(q.toLowerCase())).map(x=>`<button class="pair ${x[1]===selected?'selected':''}" onclick="choose('${x[1]}')"><b><span class="flag">${x[0]}</span>${x[1]}</b><small>${x[2]}</small></button>`).join('')}
+function filterPairs(){renderPairs(document.getElementById('search').value)}
+function choose(p){selected=p;document.getElementById('selectedPair').textContent=p;document.getElementById('signalPair').textContent=p;document.getElementById('dashPair').textContent=p;renderPairs(document.getElementById('search').value)}
+function go(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');else{let i=['dashboard','analyzer','signals','history','profile'].indexOf(id);document.querySelectorAll('.nav button')[i].classList.add('active')}window.scrollTo(0,0)}
+function timeframe(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+renderPairs();
+</script></body></html>

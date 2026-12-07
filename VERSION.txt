@@ -1,0 +1,1 @@
+Sam11 Real Pro v1.2 — adds animated analysis scan overlay. Live data still requires a valid private Twelve Data key on the backend and appropriate public-display license.
